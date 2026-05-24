@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Invoice BC-3</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap');
+        
+        :root {
+            --primary: #4F46E5;
+            --primary-dark: #3730A3;
+            --primary-light: #EEF2F6;
+            --slate-800: #1E293B;
+            --slate-600: #475569;
+            --slate-400: #94A3B8;
+            --slate-100: #F1F5F9;
+            --emerald-500: #10B981;
+            --emerald-100: #D1FAE5;
+            --emerald-800: #065F46;
+            --amber-500: #F59E0B;
+            --amber-100: #FEF3C7;
+            --amber-800: #92400E;
+        }
+        
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+        
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: #F8FAFC;
+            color: var(--slate-800);
+            line-height: 1.5;
+            padding: 40px 20px;
+        }
+        
+        .invoice-card {
+            max-width: 850px;
+            margin: 0 auto;
+            background: #ffffff;
+            border-radius: 16px;
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.05), 0 8px 10px -6px rgba(0, 0, 0, 0.05);
+            padding: 48px;
+            border: 1px solid var(--slate-100);
+        }
+        
+        /* Header styling */
+        .invoice-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            border-bottom: 2px solid var(--slate-100);
+            padding-bottom: 32px;
+            margin-bottom: 32px;
+        }
+        
+        .company-logo-section {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+        
+        .company-name {
+            font-size: 24px;
+            font-weight: 800;
+            color: var(--primary);
+            letter-spacing: -0.5px;
+        }
+        
+        .company-sub {
+            font-size: 13px;
+            color: var(--slate-600);
+            font-weight: 500;
+        }
+        
+        .invoice-title-section {
+            text-align: right;
+        }
+        
+        .invoice-badge {
+            display: inline-block;
+            padding: 6px 12px;
+            border-radius: 9999px;
+            font-size: 12px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 12px;
+        }
+        
+        .invoice-badge.pending {
+            background-color: var(--amber-100);
+            color: var(--amber-800);
+        }
+        
+        .invoice-badge.paid {
+            background-color: var(--emerald-100);
+            color: var(--emerald-800);
+        }
+        
+        .invoice-badge.cancelled {
+            background-color: var(--slate-100);
+            color: var(--slate-600);
+        }
+        
+        .invoice-number {
+            font-size: 28px;
+            font-weight: 800;
+            color: var(--slate-800);
+            letter-spacing: -0.5px;
+        }
+        
+        .invoice-date {
+            font-size: 13px;
+            color: var(--slate-600);
+            margin-top: 4px;
+        }
+        
+        /* Addresses / Details */
+        .details-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+        
+        .details-section-title {
+            font-size: 12px;
+            font-weight: 700;
+            text-transform: uppercase;
+            color: var(--slate-400);
+            letter-spacing: 1px;
+            margin-bottom: 12px;
+            border-bottom: 1px solid var(--slate-100);
+            padding-bottom: 6px;
+        }
+        
+        .details-content {
+            font-size: 14px;
+            color: var(--slate-600);
+        }
+        
+        .details-content strong {
+            font-size: 16px;
+            color: var(--slate-800);
+            display: block;
+            margin-bottom: 4px;
+        }
+        
+        .details-content p {
+            margin-bottom: 4px;
+        }
+        
+        /* Invoice Details Table */
+        .invoice-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 40px;
+        }
+        
+        .invoice-table th {
+            background-color: var(--slate-100);
+            color: var(--slate-800);
+            font-size: 13px;
+            font-weight: 700;
+            text-align: left;
+            padding: 14px 16px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        
+        .invoice-table td {
+            padding: 16px;
+            border-bottom: 1px solid var(--slate-100);
+            font-size: 14px;
+            color: var(--slate-600);
+        }
+        
+        .invoice-table tr:last-child td {
+            border-bottom: none;
+        }
+        
+        .text-right {
+            text-align: right !important;
+        }
+        
+        .invoice-table th.text-right, .invoice-table td.text-right {
+            text-align: right;
+        }
+        
+        /* Total Section */
+        .summary-section {
+            display: flex;
+            justify-content: flex-end;
+            margin-bottom: 40px;
+        }
+        
+        .summary-table {
+            width: 320px;
+            border-collapse: collapse;
+        }
+        
+        .summary-table td {
+            padding: 10px 16px;
+            font-size: 14px;
+            color: var(--slate-600);
+        }
+        
+        .summary-table tr.total-row td {
+            font-size: 18px;
+            font-weight: 800;
+            color: var(--primary);
+            border-top: 2px solid var(--primary-light);
+            padding-top: 16px;
+        }
+        
+        /* Goods Movements Section */
+        .movements-section {
+            margin-top: 40px;
+            background: var(--slate-100);
+            border-radius: 12px;
+            padding: 24px;
+        }
+        
+        .movements-title {
+            font-size: 14px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            color: var(--slate-800);
+            margin-bottom: 16px;
+        }
+        
+        .movements-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        
+        .movements-table th {
+            font-size: 12px;
+            font-weight: 700;
+            text-transform: uppercase;
+            color: var(--slate-600);
+            text-align: left;
+            padding: 8px 12px;
+            border-bottom: 1px solid var(--slate-400);
+        }
+        
+        .movements-table td {
+            font-size: 13px;
+            color: var(--slate-600);
+            padding: 10px 12px;
+            border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+        }
+        
+        .movements-table tr:last-child td {
+            border-bottom: none;
+        }
+        
+        .no-movements {
+            font-size: 13px;
+            color: var(--slate-600);
+            font-style: italic;
+        }
+        
+        /* Footer notes */
+        .invoice-footer {
+            border-top: 2px solid var(--slate-100);
+            padding-top: 24px;
+            text-align: center;
+            font-size: 12px;
+            color: var(--slate-400);
+        }
+        
+        .invoice-footer p {
+            margin-bottom: 4px;
+        }
+        
+        @media print {
+            body {
+                background: #ffffff;
+                padding: 0;
+            }
+            .invoice-card {
+                box-shadow: none;
+                border: none;
+                padding: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="invoice-card">
+        <!-- HEADER -->
+        <div class="invoice-header">
+            <div class="company-logo-section">
+                <span class="company-name">WMS BILLING SYSTEM</span>
+                <span class="company-sub">Sistem Pengelolaan Tagihan Penitipan Barang</span>
+            </div>
+            <div class="invoice-title-section">
+                <div class="invoice-badge pending">pending</div>
+                <div class="invoice-number">INV-BC-3</div>
+                <div class="invoice-date">
+                    Siklus #1 &nbsp;|&nbsp; Dibuat: 24 May 2026 16:34
+                </div>
+            </div>
+        </div>
+        
+        <!-- DETAILS GRID -->
+        <div class="details-grid">
+            <!-- CLIENT INFO -->
+            <div>
+                <div class="details-section-title">Ditagihkan Kepada</div>
+                <div class="details-content">
+                    <strong>PT Sentosa Abadi</strong>
+                    <p>PIC: Hendra</p>
+                    <p>Telp: 085211223344</p>
+                    <p>Email: hendra@sentosa.com</p>
+                    <p>Kawasan Rungkut, Surabaya</p>
+                </div>
+            </div>
+            
+            <!-- PO / CYCLE METADATA -->
+            <div>
+                <div class="details-section-title">Rincian Dokumen PO</div>
+                <div class="details-content">
+                    <strong>PO: PO-2026-NEW3</strong>
+                    <p>Tgl. Masuk PO: 23 May 2026</p>
+                    <p>Jenis Layanan: KG</p>
+                    <p>Tarif Kontrak: Rp 50,00 / kg</p>
+                    <p>Volume Awal: 5000 kg</p>
+                    <p>Keterangan: Penyimpanan Buah Apel</p>
+                </div>
+            </div>
+        </div>
+        
+        <!-- INVOICE ITEMS TABLE -->
+        <table class="invoice-table">
+            <thead>
+                <tr>
+                    <th>Deskripsi Layanan</th>
+                    <th>Periode Siklus</th>
+                    <th class="text-right">Volume Tagihan</th>
+                    <th class="text-right">Tarif per Unit</th>
+                    <th class="text-right">Total</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>
+                        <strong>Sewa Penyimpanan Barang</strong><br>
+                        <small style="color: var(--slate-600);">Berdasarkan sisa volume pada awal siklus</small>
+                    </td>
+                    <td>
+                        23 May 2026 -<br>
+                        23 Jun 2026
+                    </td>
+                    <td class="text-right">5000 kg</td>
+                    <td class="text-right">Rp 50,00</td>
+                    <td class="text-right" style="font-weight: 600;">Rp 250.000,00</td>
+                </tr>
+            </tbody>
+        </table>
+        
+        <!-- SUMMARY SECTION -->
+        <div class="summary-section">
+            <table class="summary-table">
+                <tr>
+                    <td>Subtotal:</td>
+                    <td class="text-right">Rp 250.000,00</td>
+                </tr>
+                <tr class="total-row">
+                    <td>Total Tagihan:</td>
+                    <td class="text-right">Rp 250.000,00</td>
+                </tr>
+            </table>
+        </div>
+        
+        <!-- HISTORICAL MOVEMENTS DURING THIS CYCLE -->
+        <div class="movements-section">
+            <div class="movements-title">Mutasi Pengambilan Barang Selama Periode Ini</div>
+    
+            <span class="no-movements">Tidak ada aktivitas pengambilan barang dalam periode siklus ini. Sisa volume aman pada 5000 kg.</span>
+        
+            
+        </div>
+        
+        <!-- FOOTER -->
+        <div class="invoice-footer" style="margin-top: 48px;">
+            <p>Terima kasih atas kerja sama Anda.</p>
+            <p style="font-size: 10px;">Dokumen ini dibuat otomatis oleh WMS Billing System dan sah tanpa tanda tangan basah.</p>
+        </div>
+    </div>
+
+</body>
+</html>
+    
